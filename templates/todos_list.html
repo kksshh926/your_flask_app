@@ -166,7 +166,7 @@
         {# To-Do 항목 추가 폼 #}
         <h3>새로운 할 일 추가</h3>
         <div class="add-todo-form">
-            <form action="{{ url_for('add_todo') }}" method="post" style="width: 100%; display: flex; flex-wrap: wrap; gap: 10px;">
+            <form action="{{ url_for('todos.add_todo') }}" method="post" style="width: 100%; display: flex; flex-wrap: wrap; gap: 10px;">
                 <div style="flex: 2; min-width: 200px;">
                     <label for="task">할 일:</label>
                     <input type="text" id="task" name="task" placeholder="할 일 내용을 입력하세요" required>
@@ -193,7 +193,7 @@
         {# 필터링 및 검색 바 #}
         <h3>할 일 목록</h3>
         <div class="filter-search-bar">
-            <form action="{{ url_for('todos_list') }}" method="get" style="width: 100%; display: flex; flex-wrap: wrap; gap: 10px;">
+            <form action="{{ url_for('todos.todos_list') }}" method="get" style="width: 100%; display: flex; flex-wrap: wrap; gap: 10px;">
                 <div style="flex: 1; min-width: 120px;">
                     <label for="status_filter" style="display: none;">상태 필터:</label>
                     <select id="status_filter" name="status" onchange="this.form.submit()">
@@ -236,27 +236,27 @@
                     <td class="todo-actions">
                         {# 상태 변경 (미완료 또는 완료) #}
                         {% if todo.status == '완료' %}
-                            <form action="{{ url_for('update_todo_status', todo_id=todo.id, new_status='미완료') }}" method="post" style="display: inline;">
+                            <form action="{{ url_for('todos.update_todo_status', todo_id=todo.id, new_status='미완료') }}" method="post" style="display: inline;">
                                 <input type="hidden" name="new_status" value="미완료">
                                 <button type="submit" class="status-button">미완료</button> {# 텍스트 '미완료로' -> '미완료' #}
                             </form>
                         {% else %} {# '미완료', '진행중', '기간연장' 상태일 때 #}
-                            <form action="{{ url_for('update_todo_status', todo_id=todo.id, new_status='완료') }}" method="post" style="display: inline;">
+                            <form action="{{ url_for('todos.update_todo_status', todo_id=todo.id, new_status='완료') }}" method="post" style="display: inline;">
                                 <input type="hidden" name="new_status" value="완료">
                                 <button type="submit" class="status-button">완료</button>
                             </form>
-                            <form action="{{ url_for('update_todo_status', todo_id=todo.id, new_status='진행중') }}" method="post" style="display: inline;">
+                            <form action="{{ url_for('todos.update_todo_status', todo_id=todo.id, new_status='진행중') }}" method="post" style="display: inline;">
                                 {% if todo.status != '진행중' %} {# '진행중'이 아닐 때만 '진행중' 버튼 표시 #}
                                     <input type="hidden" name="new_status" value="진행중">
                                     <button type="submit" class="status-button">진행중</button>
                                 {% endif %}
                             </form>
                             {# '기간연장' 버튼은 '완료' 상태가 아닐 때만 표시 #}
-                            <a href="{{ url_for('reschedule_todo_calendar', todo_id=todo.id) }}" class="button-style reschedule-button">기간연장</a>
+                            <a href="{{ url_for('todos.reschedule_todo_calendar', todo_id=todo.id) }}" class="button-style reschedule-button">기간연장</a>
                         {% endif %}
 
                         {# 삭제 폼은 항상 표시 #}
-                        <form action="{{ url_for('delete_todo', todo_id=todo.id) }}" method="post" onsubmit="return confirm('정말로 이 할 일을 삭제하시겠습니까?');" style="display: inline;">
+                        <form action="{{ url_for('todos.delete_todo', todo_id=todo.id) }}" method="post" onsubmit="return confirm('정말로 이 할 일을 삭제하시겠습니까?');" style="display: inline;">
                             <button type="submit" class="delete-button">삭제</button>
                         </form>
                     </td>
@@ -371,7 +371,7 @@
 
 <div class="section">
     <h3>새로운 할 일 추가</h3>
-    <form action="{{ url_for('add_todo') }}" method="post" class="todo-form">
+    <form action="{{ url_for('todos.add_todo') }}" method="post" class="todo-form">
         <div class="form-group" style="flex-basis: 40%;">
             <label for="task">할 일:</label>
             <input type="text" id="task" name="task" required>
@@ -393,7 +393,7 @@
 
 <div class="section">
     <h3>할 일 목록</h3>
-    <form action="{{ url_for('todos_list') }}" method="get" class="todo-form" style="margin-bottom: 1.5rem;">
+    <form action="{{ url_for('todos.todos_list') }}" method="get" class="todo-form" style="margin-bottom: 1.5rem;">
         <div class="form-group">
             <label for="status_filter">상태 필터:</label>
             <select id="status_filter" name="status">
@@ -427,12 +427,12 @@
                 <td>{{ todo.created_at.strftime('%Y-%m-%d') }}</td>
                 <td class="todo-actions">
                     {% if todo.status == '완료' %}
-                        <form action="{{ url_for('update_todo_status', todo_id=todo.id, new_status='미완료') }}" method="post"><button type="submit" class="btn-action restore">복원</button></form>
+                        <form action="{{ url_for('todos.update_todo_status', todo_id=todo.id, new_status='미완료') }}" method="post"><button type="submit" class="btn-action restore">복원</button></form>
                     {% else %}
-                        <form action="{{ url_for('update_todo_status', todo_id=todo.id, new_status='완료') }}" method="post"><button type="submit" class="btn-action complete">완료</button></form>
+                        <form action="{{ url_for('todos.update_todo_status', todo_id=todo.id, new_status='완료') }}" method="post"><button type="submit" class="btn-action complete">완료</button></form>
                     {% endif %}
-                    <a href="{{ url_for('reschedule_todo_calendar', todo_id=todo.id) }}" class="btn-action reschedule">연장</a>
-                    <form action="{{ url_for('delete_todo', todo_id=todo.id) }}" method="post" onsubmit="return confirm('정말로 이 할 일을 삭제하시겠습니까?');"><button type="submit" class="btn-action delete">삭제</button></form>
+                    <a href="{{ url_for('todos.reschedule_todo_calendar', todo_id=todo.id) }}" class="btn-action reschedule">연장</a>
+                    <form action="{{ url_for('todos.delete_todo', todo_id=todo.id) }}" method="post" onsubmit="return confirm('정말로 이 할 일을 삭제하시겠습니까?');"><button type="submit" class="btn-action delete">삭제</button></form>
                 </td>
             </tr>
             {% else %}

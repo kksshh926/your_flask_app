@@ -55,14 +55,14 @@
                         <li>
                             <div>
                                 {% if content.is_active or session.username in ['kevin', 'kwangjin'] %}
-                                    <a href="{{ url_for('view_content', content_id=content.id) }}">{{ content.title }}</a>
+                                    <a href="{{ url_for('study.view_content', content_id=content.id) }}">{{ content.title }}</a>
                                 {% else %}
                                     <span class="inactive-link">{{ content.title }}</span>
                                 {% endif %}
                                 <span class="status {{ 'status-active' if content.is_active else 'status-inactive' }}">{{ '활성' if content.is_active else '비활성' }}</span>
                             </div>
                             {% if session.username in ['kevin', 'kwangjin'] %}
-                            <form action="{{ url_for('toggle_content_status', content_id=content.id) }}" method="post">
+                            <form action="{{ url_for('study.toggle_content_status', content_id=content.id) }}" method="post">
                                 {% if content.is_active %}
                                     <button type="submit" class="toggle-button btn-deactivate">비활성화</button>
                                 {% else %}
@@ -83,14 +83,14 @@
                     <li>
                         <div>
                             {% if content.is_active or session.username in ['kevin', 'kwangjin'] %}
-                                <a href="{{ url_for('view_content', content_id=content.id) }}">{{ content.title }}</a>
+                                <a href="{{ url_for('study.view_content', content_id=content.id) }}">{{ content.title }}</a>
                             {% else %}
                                 <span class="inactive-link">{{ content.title }}</span>
                             {% endif %}
                             <span class="status {{ 'status-active' if content.is_active else 'status-inactive' }}">{{ '활성' if content.is_active else '비활성' }}</span>
                         </div>
                         {% if session.username in ['kevin', 'kwangjin'] %}
-                        <form action="{{ url_for('toggle_content_status', content_id=content.id) }}" method="post">
+                        <form action="{{ url_for('study.toggle_content_status', content_id=content.id) }}" method="post">
                             {% if content.is_active %}
                                 <button type="submit" class="toggle-button btn-deactivate">비활성화</button>
                             {% else %}
@@ -105,7 +105,7 @@
                 </ul>
             </div>
         </div>
-        <a href="{{ url_for('study_list') }}" class="back-link">&larr; 전체 과목 목록으로 돌아가기</a>
+        <a href="{{ url_for('study.study_list') }}" class="back-link">&larr; 전체 과목 목록으로 돌아가기</a>
     </div>
 </body>
 </html>
@@ -201,14 +201,14 @@
             <li class="content-item">
                 <div class="content-title">
                     {% if content.is_active or session.username in ['kevin', 'kwangjin'] %}
-                        <a href="{{ url_for('view_content', content_id=content.id) }}">{{ content.title }}</a>
+                        <a href="{{ url_for('study.view_content', content_id=content.id) }}">{{ content.title }}</a>
                     {% else %}
                         <span class="inactive-link">{{ content.title }}</span>
                     {% endif %}
                     <span class="status {{ 'status-active' if content.is_active else 'status-inactive' }}">{{ '활성' if content.is_active else '비활성' }}</span>
                 </div>
                 {% if session.username in ['kevin', 'kwangjin'] %}
-                <form action="{{ url_for('toggle_content_status', content_id=content.id) }}" method="post">
+                <form action="{{ url_for('study.toggle_content_status', content_id=content.id) }}" method="post">
                     {% if content.is_active %}
                         <button type="submit" class="toggle-button btn-deactivate">비활성화</button>
                     {% else %}
@@ -229,14 +229,14 @@
             <li class="content-item">
                 <div class="content-title">
                     {% if content.is_active or session.username in ['kevin', 'kwangjin'] %}
-                        <a href="{{ url_for('view_content', content_id=content.id) }}">{{ content.title }}</a>
+                        <a href="{{ url_for('study.view_content', content_id=content.id) }}">{{ content.title }}</a>
                     {% else %}
                         <span class="inactive-link">{{ content.title }}</span>
                     {% endif %}
                     <span class="status {{ 'status-active' if content.is_active else 'status-inactive' }}">{{ '활성' if content.is_active else '비활성' }}</span>
                 </div>
                 {% if session.username in ['kevin', 'kwangjin'] %}
-                <form action="{{ url_for('toggle_content_status', content_id=content.id) }}" method="post">
+                <form action="{{ url_for('study.toggle_content_status', content_id=content.id) }}" method="post">
                     {% if content.is_active %}
                         <button type="submit" class="toggle-button btn-deactivate">비활성화</button>
                     {% else %}
@@ -252,5 +252,5 @@
     </div>
 </div>
 
-<a href="{{ url_for('study_list') }}" class="back-link">↩ 전체 과목 목록으로</a>
+<a href="{{ url_for('study.study_list') }}" class="back-link">↩ 전체 과목 목록으로</a>
 {% endblock %}

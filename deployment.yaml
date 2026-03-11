@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: your-flask-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: your-flask-app
+  template:
+    metadata:
+      labels:
+        app: your-flask-app
+    spec:
+      containers:
+        - name: your-flask-app
+          image: seohyunkirn/your_flask_app:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          env:
+            - name: DB_HOST
+              value: "10.10.8.7"
+            - name: DB_USER
+              value: "flask_user"
+            - name: DB_PASSWORD
+              value: "P@ssw0rd"
+            - name: DB_NAME
+              value: "flask_auth_db"

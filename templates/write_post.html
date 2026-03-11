@@ -105,7 +105,7 @@
     .btn-cancel:hover { background-color: #5a6268; }
 </style>
 
-<form class="write-form" method="post" action="{{ url_for('write_post') }}">
+<form class="write-form" method="post" action="{{ url_for('board.write_post') }}">
     <div>
         <label for="title">제목</label>
         <input type="text" id="title" name="title" required>
@@ -115,7 +115,7 @@
         <textarea id="content" name="content" required></textarea>
     </div>
     <div class="form-actions">
-        <a href="{{ url_for('board_list') }}" class="btn-cancel">취소</a>
+        <a href="{{ url_for('board.board_list') }}" class="btn-cancel">취소</a>
         <button type="submit" class="btn-submit">작성 완료</button>
     </div>
 </form>

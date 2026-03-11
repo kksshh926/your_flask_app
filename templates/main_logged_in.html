@@ -49,12 +49,12 @@
 </div>
 
 <div class="feature-links">
-    <a href="{{ url_for('diary_calendar') }}">일기쓰기</a>
-    <a href="{{ url_for('board_list') }}">게시판 가기</a>
-    <a href="{{ url_for('todos_list') }}">To-Do List</a>
-    <a href="{{ url_for('study_list') }}">학습 과목</a>
+    <a href="{{ url_for('diary.diary_calendar') }}">일기쓰기</a>
+    <a href="{{ url_for('board.board_list') }}">게시판 가기</a>
+    <a href="{{ url_for('todos.todos_list') }}">To-Do List</a>
+    <a href="{{ url_for('study.study_list') }}">학습 과목</a>
     {% if session.username in ['kevin', 'kwangjin'] %}
-        <a href="{{ url_for('admin_dashboard') }}" class="admin-link">👑 관리자 페이지</a>
+        <a href="{{ url_for('admin.admin_dashboard') }}" class="admin-link">👑 관리자 페이지</a>
     {% endif %}
 </div>
 {% endblock %}

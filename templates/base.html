@@ -77,13 +77,13 @@
     {% if session.loggedin %}
     <nav class="user-nav">
         <span>환영합니다, <strong>{{ session.username }}</strong>님!</span>
-        {% if request.path != url_for('index') %}
-            <a href="{{ url_for('index') }}">대시보드</a>
+        {% if request.path != url_for('main.index') %}
+            <a href="{{ url_for('main.index') }}">대시보드</a>
         {% endif %}
         {% if session.username in ['kevin', 'kwangjin'] %}
-            <a href="{{ url_for('admin_dashboard') }}" class="admin">👑 관리자</a>
+            <a href="{{ url_for('admin.admin_dashboard') }}" class="admin">👑 관리자</a>
         {% endif %}
-        <a href="{{ url_for('logout') }}" class="logout">로그아웃</a>
+        <a href="{{ url_for('auth.logout') }}" class="logout">로그아웃</a>
     </nav>
     {% endif %}
 </header>

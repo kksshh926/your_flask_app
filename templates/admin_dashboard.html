@@ -42,8 +42,8 @@
 </div>
 
 <div class="admin-menu">
-    <a href="{{ url_for('manage_content') }}" class="btn btn-content">📝 학습 콘텐츠 관리</a>
-    <a href="{{ url_for('manage_subjects') }}" class="btn btn-subjects">📚 과목 관리</a>
-    <a href="{{ url_for('index') }}" class="btn btn-main">🏠 일반 메인 페이지로 돌아가기</a>
+    <a href="{{ url_for('admin.manage_content') }}" class="btn btn-content">📝 학습 콘텐츠 관리</a>
+    <a href="{{ url_for('admin.manage_subjects') }}" class="btn btn-subjects">📚 과목 관리</a>
+    <a href="{{ url_for('main.index') }}" class="btn btn-main">🏠 일반 메인 페이지로 돌아가기</a>
 </div>
 {% endblock %}

@@ -70,7 +70,7 @@
 
         <h3>{{ date_str }}의 일기</h3>
 
-        <form action="{{ url_for('diary_entry', date_str=date_str) }}" method="post">
+        <form action="{{ url_for('diary.diary_entry', date_str=date_str) }}" method="post">
             <label for="title">제목 (선택 사항):</label>
             <input type="text" id="title" name="title" value="{{ diary.title if diary else '' }}">
 
@@ -80,7 +80,7 @@
             <button type="submit">일기 저장</button>
         </form>
 
-        <a href="{{ url_for('diary_calendar', year=date_str[:4]|int, month=date_str[5:7]|int) }}" class="back-link">달력으로 돌아가기</a>
+        <a href="{{ url_for('diary.diary_calendar', year=date_str[:4]|int, month=date_str[5:7]|int) }}" class="back-link">달력으로 돌아가기</a>
     </div>
 </body>
 </html>
@@ -144,7 +144,7 @@
     .btn-cancel:hover { background-color: #5a6268; }
 </style>
 
-<form class="diary-form" action="{{ url_for('diary_entry', date_str=date_str) }}" method="post">
+<form class="diary-form" action="{{ url_for('diary.diary_entry', date_str=date_str) }}" method="post">
     <div>
         <label for="title">제목 (선택 사항):</label>
         <input type="text" id="title" name="title" value="{{ diary.title if diary else '' }}">
@@ -155,7 +155,7 @@
     </div>
 
     <div class="form-actions">
-        <a href="{{ url_for('diary_calendar', year=date_str[:4]|int, month=date_str[5:7]|int) }}" class="btn-cancel">달력으로 돌아가기</a>
+        <a href="{{ url_for('diary.diary_calendar', year=date_str[:4]|int, month=date_str[5:7]|int) }}" class="btn-cancel">달력으로 돌아가기</a>
         <button type="submit" class="btn-submit">일기 저장</button>
     </div>
 </form>

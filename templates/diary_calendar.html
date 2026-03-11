@@ -66,9 +66,9 @@
         {% endwith %}
 
         <div class="calendar-nav">
-            <a href="{{ url_for('diary_calendar', year=prev_year, month=prev_month) }}">이전 달</a>
+            <a href="{{ url_for('diary.diary_calendar', year=prev_year, month=prev_month) }}">이전 달</a>
             <h3>{{ year }}년 {{ month }}월 ({{ month_name }})</h3>
-            <a href="{{ url_for('diary_calendar', year=next_year, month=next_month) }}">다음 달</a>
+            <a href="{{ url_for('diary.diary_calendar', year=next_year, month=next_month) }}">다음 달</a>
         </div>
 
         <table class="calendar-table">
@@ -96,7 +96,7 @@
                                 {% if date_str in diary_dates %}has-diary{% endif %}
                             ">
                                 {# 날짜 칸 전체를 링크로 감쌈 #}
-                                <a href="{{ url_for('diary_entry', date_str=date_str) }}">
+                                <a href="{{ url_for('diary.diary_entry', date_str=date_str) }}">
                                     <span class="day-number">{{ day }}</span>
                                     {# 일기 상태 텍스트를 작게 표시 #}
                                     <span class="diary-status">
@@ -201,9 +201,9 @@
 </style>
 
 <div class="calendar-nav">
-    <a href="{{ url_for('diary_calendar', year=prev_year, month=prev_month) }}">‹ 이전 달</a>
+    <a href="{{ url_for('diary.diary_calendar', year=prev_year, month=prev_month) }}">‹ 이전 달</a>
     <h3>{{ year }}년 {{ month }}월</h3>
-    <a href="{{ url_for('diary_calendar', year=next_year, month=next_month) }}">다음 달 ›</a>
+    <a href="{{ url_for('diary.diary_calendar', year=next_year, month=next_month) }}">다음 달 ›</a>
 </div>
 
 <table class="calendar-table">
@@ -221,7 +221,7 @@
                 {% else %}
                     {% set date_str = '%04d-%02d-%02d' % (year, month, day) %}
                     <td class="{% if current_day and day == current_day %}today{% endif %} {% if date_str in diary_dates %}has-diary{% endif %}">
-                        <a href="{{ url_for('diary_entry', date_str=date_str) }}">
+                        <a href="{{ url_for('diary.diary_entry', date_str=date_str) }}">
                             <div class="day-number">{{ day }}</div>
                             {% if date_str in diary_dates %}
                                 <span class="diary-status">📝</span>

@@ -36,7 +36,7 @@
             <input type="text" id="name" name="name" value="{{ subject.name }}" required>
             <div class="form-actions">
                 <button type="submit" class="btn btn-submit">수정 완료</button>
-                <a href="{{ url_for('manage_subjects') }}" class="btn btn-cancel">취소</a>
+                <a href="{{ url_for('admin.manage_subjects') }}" class="btn btn-cancel">취소</a>
             </div>
         </form>
     </div>
@@ -102,7 +102,7 @@
             <input type="text" id="name" name="name" value="{{ subject.name }}" required>
         </div>
         <div class="form-actions">
-            <a href="{{ url_for('manage_subjects') }}" class="btn-cancel">취소</a>
+            <a href="{{ url_for('admin.manage_subjects') }}" class="btn-cancel">취소</a>
             <button type="submit" class="btn-submit">수정 완료</button>
         </div>
     </form>

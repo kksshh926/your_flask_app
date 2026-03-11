@@ -118,12 +118,12 @@
 
         <div class="post-actions">
             {% if session.id == post.user_id %}
-                <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-edit">수정</a>
-                <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" onsubmit="return confirm('정말 이 글과 모든 댓글을 삭제하시겠습니까?');" style="display: inline;">
+                <a href="{{ url_for('board.edit_post', post_id=post.id) }}" class="btn btn-edit">수정</a>
+                <form action="{{ url_for('board.delete_post', post_id=post.id) }}" method="post" onsubmit="return confirm('정말 이 글과 모든 댓글을 삭제하시겠습니까?');" style="display: inline;">
                     <button type="submit" class="btn btn-delete">삭제</button>
                 </form>
             {% endif %}
-            <a href="{{ url_for('board_list') }}" class="btn btn-list">목록으로</a>
+            <a href="{{ url_for('board.board_list') }}" class="btn btn-list">목록으로</a>
         </div>
 
         <div class="comments-section">
